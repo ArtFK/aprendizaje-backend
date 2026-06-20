@@ -15,6 +15,22 @@ class Producto:
             self.precio = self.precio * (1 - porcentaje / 100)
             return "Porcentaje aplicado"
         
+    def _validar_unidades(self, unidades):
+        if unidades < 1: 
+            return "Valor introducido no válido. Venta anulada."
+        
+    def vender(self, unidades):
+        error = self._validar_unidades(unidades)
+        if error: 
+            return error
+        elif unidades > self.cantidad:
+            return "No hay Stock suficiente"
+        else:
+            self.cantidad -= unidades
+            return f"{unidades} vendidas. Stock actual de {self.nombre}: {self.cantidad}"
+        
+        
+
 class ProductoDigital(Producto):
     def __init__(self, nombre, precio, cantidad, categoria, formato):
         super().__init__(nombre, precio, cantidad, categoria)
@@ -23,7 +39,15 @@ class ProductoDigital(Producto):
     def resumen(self):
         test = super().resumen()
         return f"{test}, Formato: {self.formato}"
-
+    
+    def vender(self, unidades):
+        error = self._validar_unidades(unidades)
+        if error: 
+            return error
+        else:
+            return "Venta realizada"
+    
+        
 
 class Inventario:
     def __init__(self):
@@ -54,11 +78,12 @@ a = Producto("Moog Sub37", 200, 2, "Teclados")
 b = Producto("Moog Matriarch", 2000, 10, "Teclados")
 d = Producto("Mellotron", 1000, 18, "Teclados")
 c = Producto("Shure SM57", 50, 300, "Microfonos")
-e = ProductoDigital("Compresor", 50, 0, "Software", "AU")
+e = ProductoDigital("Compresor", 50, 5, "Software", "AU")
 
-print(e.resumen())
+#print(e.resumen())
 
-
+print(a.vender(10))
+print(e.vender(5))
 
 #CLASE INVENTARIO 
 
