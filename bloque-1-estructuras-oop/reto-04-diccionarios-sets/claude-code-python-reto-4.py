@@ -59,14 +59,16 @@ class Inventario:
     def buscar_por_categoria(self, categoria):
         if not self.productos:
             raise ValueError("El inventario está vacío")
-        else: 
-            return [value for value in self.productos.values() if value.categoria == categoria]
+        return [value for value in self.productos.values() if value.categoria == categoria]
     
     def producto_mas_caro(self):
         if not self.productos:
             raise ValueError("El inventario está vacío")
-        else:
-            return max(self.productos.values(), key=lambda producto: producto.precio)
+        return max(self.productos.values(), key=lambda producto: producto.precio)
+        
+    def categorias_disponibles(self):
+        return {value.categoria for value in self.productos.values()}
+    
 
 #CLASE PRODUCTO 
 
@@ -105,3 +107,6 @@ for producto in producto_categorizado:
 
 #REFACTOR Filtramos por producto más caro 
 print(inv.producto_mas_caro().resumen())
+
+#Ejecutamos nuevo método 
+print(inv.categorias_disponibles())
